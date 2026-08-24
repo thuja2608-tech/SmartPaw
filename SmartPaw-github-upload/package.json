@@ -1,0 +1,10 @@
+{
+  "name": "smartpaw",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SmartPaw pet-care dashboard and API",
+  "scripts": {
+    "start": "npm start --prefix backend",
+    "test": "npm test --prefix backend"
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "owner": {
+    "name": "Pet Parent",
+    "email": "petparent@email.com"
+  },
+  "pets": [
+    {
+      "id": 1787419068505,
+      "name": "Mochi",
+      "type": "Dog",
+      "breed": "Shiba Inu",
+      "gender": "Female",
+      "age": 1,
+      "health": "Healthy",
+      "emoji": "🐶"
+    },
+    {
+      "id": 1,
+      "name": "Bruno",
+      "type": "Dog",
+      "breed": "Golden Retriever",
+      "gender": "Male",
+      "age": 2,
+      "health": "Healthy",
+      "emoji": "🐶"
+    },
+    {
+      "id": 2,
+      "name": "Luna",
+      "type": "Cat",
+      "breed": "Persian Cat",
+      "gender": "Female",
+      "age": 1,
+      "health": "Healthy",
+      "emoji": "🐱"
+    }
+  ],
+  "reminders": [
+    {
+      "id": 1,
+      "icon": "💉",
+      "title": "Rabies Vaccination",
+      "pet": "Bruno",
+      "date": "AUG 20",
+      "days": "3 days"
+    },
+    {
+      "id": 2,
+      "icon": "💊",
+      "title": "Deworming",
+      "pet": "Luna",
+      "date": "AUG 25",
+      "days": "8 days"
+    },
+    {
+      "id": 3,
+      "icon": "🩺",
+      "title": "General Checkup",
+      "pet": "Bruno",
+      "date": "SEP 05",
+      "days": "Scheduled"
+    }
+  ],
+  "records": [
+    {
+      "id": 1787419077450,
+      "icon": "📋",
+      "title": "Vaccination Review",
+      "pet": "Mochi",
+      "doctor": "Dr. Priya",
+      "date": "Aug 26, 2026",
+      "notes": "Follow-up vaccine checkup."
+    },
+    {
+      "id": 1,
+      "icon": "💉",
+      "title": "Rabies Vaccination",
+      "pet": "Bruno",
+      "doctor": "Dr. Priya",
+      "date": "Aug 10, 2026"
+    },
+    {
+      "id": 2,
+      "icon": "💊",
+      "title": "Deworming Treatment",
+      "pet": "Luna",
+      "doctor": "Dr. Arun",
+      "date": "Jul 22, 2026"
+    }
+  ],
+  "vets": [
+    {
+      "id": 1,
+      "name": "Dr. Priya",
+      "specialty": "Veterinary Specialist"
+    },
+    {
+      "id": 2,
+      "name": "Dr. Arun",
+      "specialty": "Veterinary Specialist"
+    }
+  ],
+  "clinics": [
+    {
+      "id": 1,
+      "name": "Happy Paws Veterinary Clinic",
+      "distance": "2.5 km away",
+      "open": true
+    },
+    {
+      "id": 2,
+      "name": "Care & Cure Pet Hospital",
+      "distance": "4.1 km away",
+      "open": true
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Healthy Dog Treats",
+      "kind": "Nutritious snacks",
+      "price": 299,
+      "emoji": "🦴"
+    },
+    {
+      "id": 2,
+      "name": "Interactive Toy",
+      "kind": "Fun & engaging",
+      "price": 399,
+      "emoji": "🧸"
+    },
+    {
+      "id": 3,
+      "name": "Food Bowl",
+      "kind": "Stainless steel",
+      "price": 249,
+      "emoji": "🥣"
+    }
+  ],
+  "adoption": [
+    {
+      "id": 1,
+      "name": "Max",
+      "breed": "Golden Retriever",
+      "age": "1 Year",
+      "location": "Coimbatore",
+      "status": "Available",
+      "emoji": "🐶"
+    },
+    {
+      "id": 2,
+      "name": "Milo",
+      "breed": "Persian Cat",
+      "age": "8 Months",
+      "location": "Coimbatore",
+      "status": "Available",
+      "emoji": "🐱"
+    },
+    {
+      "id": 3,
+      "name": "Rocky",
+      "breed": "Labrador",
+      "age": "2 Years",
+      "location": "Coimbatore",
+      "status": "Available",
+      "emoji": "🐕"
+    }
+  ],
+  "community": [
+    {
+      "id": 1,
+      "author": "Priya",
+      "avatar": "👩",
+      "text": "Bruno completed his vaccination today! 🐶❤️",
+      "likes": 18,
+      "comments": 5
+    },
+    {
+      "id": 2,
+      "author": "Arun",
+      "avatar": "👨",
+      "text": "What is the best activity for a young puppy? 🐕",
+      "likes": 10,
+      "comments": 8
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1787420435971,
+      "icon": "🩺",
+      "title": "Vet Appointment",
+      "message": "Test Pet's appointment with Dr. Priya is confirmed."
+    },
+    {
+      "id": 1787420217282,
+      "icon": "🩺",
+      "title": "Vet Appointment",
+      "message": "Mochi's appointment with Dr. Priya is confirmed."
+    },
+    {
+      "id": 1,
+      "icon": "💉",
+      "title": "Vaccination Reminder",
+      "message": "Bruno's vaccination is due in 3 days."
+    },
+    {
+      "id": 2,
+      "icon": "🍗",
+      "title": "Feeding Reminder",
+      "message": "Bruno's dinner is scheduled for 7:00 PM."
+    },
+    {
+      "id": 3,
+      "icon": "🩺",
+      "title": "Vet Appointment",
+      "message": "Your appointment is scheduled for September 5."
+    }
+  ],
+  "cartCount": 0,
+  "language": "EN",
+  "appointments": [
+    {
+      "id": 1787420217281,
+      "pet": "Mochi",
+      "doctor": "Dr. Priya",
+      "date": "2026-09-05",
+      "reason": "Dental checkup",
+      "status": "Confirmed"
+    }
+  ]
+}

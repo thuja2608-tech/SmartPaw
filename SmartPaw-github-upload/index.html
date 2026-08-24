@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartPaw | Smart Pet Care</title>
+    <meta name="description" content="SmartPaw helps pet owners manage care, health, reminders, vet visits, and adoption needs in one place.">
+    <meta name="theme-color" content="#7657ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icons/icon-192.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icons/icon-192.svg">
+    <script src="/config.js"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">🐾</div>
+
+        <div>
+            <h2>SmartPaw</h2>
+            <small>Smart Pet Care</small>
+        </div>
+    </div>
+
+    <div class="menu">
+
+        <button class="menu-item active" onclick="openPage('dashboard', this)">
+            🏠 <span>Dashboard</span>
+        </button>
+
+        <button class="menu-item" onclick="openPage('profile', this)">
+            👤 <span>My Profile</span>
+        </button>
+
+        <button class="menu-item" onclick="openPage('pets', this)">
+            🐶 <span>My Pets</span>
+        </button>
+
+        <button class="menu-item" onclick="openPage('adoption', this)">
+            🏡 <span>Pet Adoption</span>
+        </button>
+
+        <button class="menu-item" onclick="openPage('ai', this)">
+            🤖 <span>AI Pet Assistant</span>
+        </button>
+
+        <button class="menu-item" onclick="openPage('feeding', this)">
+            🍗 <span>Feeding Reminder</span>
+        </button>
+
+        <button class="menu-item" onclick="openPage('activity', this)">
+            🐕 <span>Activity Tracker</span>
+        </button>
+
+        <button class="menu-item" onclick="openPage('health', this)">
+            💉 <span>Health & Reminders</span>
+        </button>
+
+        <button class="menu-item" onclick="openPage('records', this)">
+            📋 <span>Health Records</span>
+        </button>
+
+        <button class="menu-item" onclick="openPage('vets', this)">
+            🩺 <span>Vet & Booking</span>
+        </button>
+
+        <button class="menu-item" onclick="openPage('nearby', this)">
+            📍 <span>Nearby Clinics</span>
+        </button>
+
+        <button class="menu-item" onclick="openPage('shop', this)">
+            🛒 <span>Pet Shopping</span>
+        </button>
+
+        <button class="menu-item" onclick="openPage('community', this)">
+            💬 <span>Community</span>
+        </button>
+
+    </div>
+
+    <div class="bottom-menu">
+
+        <button class="menu-item" onclick="openPage('notifications', this)">
+            🔔 <span>Notifications</span>
+            <b class="badge">3</b>
+        </button>
+
+        <button class="menu-item emergency-menu" onclick="openEmergency()">
+            🚨 <span>Emergency Help</span>
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+    <!-- TOPBAR -->
+
+    <header class="topbar">
+
+        <div>
+            <h1 id="title">Good Morning, Pet Parent! 👋</h1>
+            <p id="subtitle">
+                Your pet's health and happiness in one place.
+            </p>
+        </div>
+
+        <div class="top-right">
+
+            <button id="installAppBtn" class="install-btn hidden" onclick="installApp()">
+                ⬇ Install App
+            </button>
+
+            <button class="language" onclick="changeLanguage()">
+                🌐 <span id="languageText">EN</span>
+            </button>
+
+            <button class="notification-btn"
+                    onclick="openPage('notifications')">
+                🔔
+                <i></i>
+            </button>
+
+            <div class="owner" onclick="openPage('profile')">
+                <div class="owner-avatar">👩</div>
+
+                <div>
+                    <strong>Pet Parent</strong>
+                    <small>Owner</small>
+                </div>
+            </div>
+
+            <button class="logout-btn" onclick="logout()">Logout</button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ================= CONTENT ================= -->
+
+    <div class="content">
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section id="dashboard" class="page active">
+
+            <div class="hero">
+
+                <div class="hero-content">
+
+                    <span class="hero-label">
+                        ✨ SMART PET CARE
+                    </span>
+
+                    <h2>
+                        Everything your pet needs,
+                        <span>in one paw-some place! 🐾</span>
+                    </h2>
+
+                    <p>
+                        Manage health, nutrition, activity,
+                        appointments and everyday pet care easily.
+                    </p>
+
+                    <button class="hero-btn"
+                            onclick="openPage('pets')">
+                        🐶 Manage My Pets →
+                    </button>
+
+                </div>
+
+                <div class="hero-pet">
+                    🐶
+                </div>
+
+                <div class="floating-paw paw1">🐾</div>
+                <div class="floating-paw paw2">🐾</div>
+
+            </div>
+
+
+            <!-- STATS -->
+
+            <div class="stats">
+
+                <div class="stat">
+                    <div class="stat-symbol purple">🐶</div>
+                    <div>
+                        <small>My Pets</small>
+                        <strong>2</strong>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-symbol pink">💉</div>
+                    <div>
+                        <small>Health Reminders</small>
+                        <strong>4</strong>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-symbol orange">🍗</div>
+                    <div>
+                        <small>Next Feeding</small>
+                        <strong>7:00 PM</strong>
+                    </div>
+                </div>
+
+                <div class="stat">
+                    <div class="stat-symbol green">🐕</div>
+                    <div>
+                        <small>Activity</small>
+                        <strong>75%</strong>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD GRID -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- PET HEALTH -->
+
+                <div class="glass-card">
+
+                    <div class="card-heading">
+                        <div>
+                            <h3>🐶 Bruno's Health</h3>
+                            <small>Golden Retriever • 2 Years</small>
+                        </div>
+
+                        <span class="healthy">Healthy</span>
+                    </div>
+
+                    <div class="health-score">
+
+                        <div class="circle">
+                            <strong>92%</strong>
+                            <span>Health</span>
+                        </div>
+
+                        <div class="health-info">
+
+                            <p>💉 Vaccination <b>✓</b></p>
+                            <p>💊 Deworming <b>✓</b></p>
+                            <p>🩺 Checkup <b>Due Soon</b></p>
+
+                        </div>
+
+                    </div>
+
+                    <button class="outline-btn"
+                            onclick="openPage('records')">
+                        View Health Records
+                    </button>
+
+                </div>
+
+
+                <!-- FEEDING -->
+
+                <div class="glass-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h3>🍗 Feeding Schedule</h3>
+                            <small>Today's personalized plan</small>
+                        </div>
+
+                        <span class="food-icon">🥣</span>
+
+                    </div>
+
+                    <div class="feeding-item">
+
+                        <div class="feed-time">8:00 AM</div>
+
+                        <div>
+                            <strong>Breakfast</strong>
+                            <small>Healthy pet food</small>
+                        </div>
+
+                        <span class="done">✓</span>
+
+                    </div>
+
+                    <div class="feeding-item">
+
+                        <div class="feed-time">1:00 PM</div>
+
+                        <div>
+                            <strong>Lunch</strong>
+                            <small>Balanced meal</small>
+                        </div>
+
+                        <span class="done">✓</span>
+
+                    </div>
+
+                    <div class="feeding-item">
+
+                        <div class="feed-time">7:00 PM</div>
+
+                        <div>
+                            <strong>Dinner</strong>
+                            <small>Next feeding</small>
+                        </div>
+
+                        <span class="upcoming">Soon</span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ACTIVITY + AI -->
+
+            <div class="dashboard-grid">
+
+
+                <!-- ACTIVITY -->
+
+                <div class="glass-card">
+
+                    <div class="card-heading">
+
+                        <div>
+                            <h3>🐕 Activity Today</h3>
+                            <small>Bruno's daily activity</small>
+                        </div>
+
+                        <button class="text-button"
+                                onclick="openPage('activity')">
+                            Details →
+                        </button>
+
+                    </div>
+
+                    <div class="activity-progress">
+
+                        <div class="activity-circle">
+                            <strong>75%</strong>
+                            <small>Goal</small>
+                        </div>
+
+                        <div class="activity-bars">
+
+                            <div>
+                                <span>🚶 Walk</span>
+                                <b>25 min</b>
+                            </div>
+
+                            <div class="bar">
+                                <i style="width:70%"></i>
+                            </div>
+
+                            <div>
+                                <span>🎾 Play</span>
+                                <b>20 min</b>
+                            </div>
+
+                            <div class="bar">
+                                <i style="width:55%"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AI -->
+
+                <div class="ai-mini">
+
+                    <div class="robot">🤖</div>
+
+                    <div>
+
+                        <span>SMARTPAW AI</span>
+
+                        <h3>
+                            Need help with your pet?
+                        </h3>
+
+                        <p>
+                            Ask me about food, health,
+                            grooming or daily care.
+                        </p>
+
+                        <button onclick="openPage('ai')">
+                            Ask AI →
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ADOPTION -->
+
+            <div class="section-header">
+
+                <div>
+                    <h2>🏡 Pets Looking for a Home</h2>
+                    <p>Give a loving pet a forever home.</p>
+                </div>
+
+                <button onclick="openPage('adoption')">
+                    View All →
+                </button>
+
+            </div>
+
+            <div class="adoption-mini">
+
+                <div class="adoption-small">
+                    <div class="adopt-img">🐶</div>
+
+                    <div>
+                        <h3>Max</h3>
+                        <small>Golden Retriever • 1 Year</small>
+                    </div>
+
+                    <button onclick="adopt('Max')">
+                        ❤️ Adopt
+                    </button>
+                </div>
+
+                <div class="adoption-small">
+                    <div class="adopt-img cat-bg">🐱</div>
+
+                    <div>
+                        <h3>Milo</h3>
+                        <small>Persian Cat • 8 Months</small>
+                    </div>
+
+                    <button onclick="adopt('Milo')">
+                        ❤️ Adopt
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PROFILE ================= -->
+
+        <section id="profile" class="page">
+
+            <div class="page-title">
+                <h2>👤 Pet Owner Profile</h2>
+                <p>Manage your profile and preferences.</p>
+            </div>
+
+            <div class="profile-box">
+
+                <div class="profile-avatar">👩</div>
+
+                <h2>Pet Parent</h2>
+
+                <p>petparent@email.com</p>
+
+                <button class="primary-btn">
+                    Edit Profile
+                </button>
+
+            </div>
+
+            <div class="glass-card">
+
+                <h3>Personal Information</h3>
+
+                <div class="form-grid">
+
+                    <div>
+                        <label>Name</label>
+                        <input id="ownerNameInput" value="Pet Parent">
+                    </div>
+
+                    <div>
+                        <label>Email</label>
+                        <input id="ownerEmailInput" value="petparent@email.com">
+                    </div>
+
+                    <div>
+                        <label>Phone</label>
+                        <input id="ownerPhoneInput" value="+91 XXXXX XXXXX">
+                    </div>
+
+                    <div>
+                        <label>Language</label>
+
+                        <select>
+                            <option>English</option>
+                            <option>Tamil</option>
+                            <option>Hindi</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PETS ================= -->
+
+        <section id="pets" class="page">
+
+            <div class="page-title row-title">
+
+                <div>
+                    <h2>🐶 My Pets</h2>
+                    <p>Manage multiple pets from one account.</p>
+                </div>
+
+                <button class="primary-btn"
+                        onclick="openPetModal()">
+                    + Add Pet
+                </button>
+
+            </div>
+
+
+            <div class="pet-grid">
+
+                <div class="pet-card">
+
+                    <div class="pet-photo">🐶</div>
+
+                    <h2>Bruno</h2>
+
+                    <p>Golden Retriever</p>
+
+                    <div class="pet-tags">
+                        <span>♂ Male</span>
+                        <span>2 Years</span>
+                        <span>Healthy</span>
+                    </div>
+
+                    <button class="outline-btn">
+                        View Pet Profile
+                    </button>
+
+                </div>
+
+
+                <div class="pet-card">
+
+                    <div class="pet-photo cat-bg">🐱</div>
+
+                    <h2>Luna</h2>
+
+                    <p>Persian Cat</p>
+
+                    <div class="pet-tags">
+                        <span>♀ Female</span>
+                        <span>1 Year</span>
+                        <span>Healthy</span>
+                    </div>
+
+                    <button class="outline-btn">
+                        View Pet Profile
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ADOPTION ================= -->
+
+        <section id="adoption" class="page">
+
+            <div class="page-title row-title">
+
+                <div>
+                    <h2>🏡 Pet Adoption</h2>
+                    <p>Find your new best friend.</p>
+                </div>
+
+                <input class="search"
+                       id="searchPets"
+                       placeholder="🔎 Search pets..."
+                       onkeyup="filterPets()">
+
+            </div>
+
+
+            <div class="adoption-grid">
+
+                <div class="adoption-card">
+
+                    <div class="big-adopt-img">🐶</div>
+
+                    <div class="adopt-info">
+
+                        <span class="available">● Available</span>
+
+                        <h2>Max</h2>
+
+                        <p>Golden Retriever • 1 Year</p>
+
+                        <div class="details">
+                            📍 Coimbatore<br>
+                            💉 Vaccinated<br>
+                            ❤️ Friendly
+                        </div>
+
+                        <button class="primary-btn"
+                                onclick="adopt('Max')">
+                            ❤️ Adopt Max
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="adoption-card">
+
+                    <div class="big-adopt-img cat-bg">🐱</div>
+
+                    <div class="adopt-info">
+
+                        <span class="available">● Available</span>
+
+                        <h2>Milo</h2>
+
+                        <p>Persian Cat • 8 Months</p>
+
+                        <div class="details">
+                            📍 Coimbatore<br>
+                            💉 Health Checked<br>
+                            ❤️ Playful
+                        </div>
+
+                        <button class="primary-btn"
+                                onclick="adopt('Milo')">
+                            ❤️ Adopt Milo
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="adoption-card">
+
+                    <div class="big-adopt-img">🐕</div>
+
+                    <div class="adopt-info">
+
+                        <span class="available">● Available</span>
+
+                        <h2>Rocky</h2>
+
+                        <p>Labrador • 2 Years</p>
+
+                        <div class="details">
+                            📍 Coimbatore<br>
+                            💉 Vaccinated<br>
+                            ❤️ Active
+                        </div>
+
+                        <button class="primary-btn"
+                                onclick="adopt('Rocky')">
+                            ❤️ Adopt Rocky
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= AI ================= -->
+
+        <section id="ai" class="page">
+
+            <div class="page-title">
+
+                <h2>🤖 AI Pet Assistant</h2>
+
+                <p>
+                    Personalized pet-care guidance at your fingertips.
+                </p>
+
+            </div>
+
+
+            <div class="ai-container">
+
+                <div class="ai-top">
+
+                    <div class="ai-profile">🤖</div>
+
+                    <div>
+                        <h3>SmartPaw AI</h3>
+                        <span>● Online</span>
+                    </div>
+
+                </div>
+
+
+                <div class="quick-actions">
+
+                    <button onclick="quickAI('vaccination')">
+                        💉 Vaccination
+                    </button>
+
+                    <button onclick="quickAI('food')">
+                        🍗 Food
+                    </button>
+
+                    <button onclick="quickAI('grooming')">
+                        🛁 Grooming
+                    </button>
+
+                    <button onclick="quickAI('activity')">
+                        🐕 Activity
+                    </button>
+
+                </div>
+
+
+                <div class="chat" id="chat">
+
+                    <div class="ai-message">
+                        👋 Hello! I'm SmartPaw AI.
+                        <br><br>
+                        I can help you with general pet-care
+                        questions and guide you toward
+                        professional veterinary care when needed.
+                    </div>
+
+                </div>
+
+
+                <div class="chat-input">
+
+                    <input id="aiInput"
+                           placeholder="Ask something about your pet..."
+                           onkeydown="enterAI(event)">
+
+                    <button onclick="sendAI()">➤</button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= FEEDING ================= -->
+
+        <section id="feeding" class="page">
+
+            <div class="page-title row-title">
+
+                <div>
+                    <h2>🍗 Personalized Feeding</h2>
+                    <p>Smart feeding and water reminders.</p>
+                </div>
+
+                <button class="primary-btn"
+                        onclick="addFeeding()">
+                    + Add Feeding
+                </button>
+
+            </div>
+
+
+            <div class="feeding-dashboard">
+
+                <div class="feeding-summary">
+
+                    <div class="food-large">🍗</div>
+
+                    <h2>Bruno's Daily Plan</h2>
+
+                    <p>
+                        Personalized according to age,
+                        breed and activity.
+                    </p>
+
+                    <div class="feeding-progress">
+
+                        <div>
+                            <span>Daily feeding</span>
+                            <b>2 / 3 completed</b>
+                        </div>
+
+                        <div class="progress">
+                            <i style="width:66%"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="feeding-list">
+
+                    <div class="feed-card completed">
+                        <span>🌅</span>
+                        <div>
+                            <b>Breakfast</b>
+                            <small>8:00 AM • Completed</small>
+                        </div>
+                        <strong>✓</strong>
+                    </div>
+
+                    <div class="feed-card completed">
+                        <span>☀️</span>
+                        <div>
+                            <b>Lunch</b>
+                            <small>1:00 PM • Completed</small>
+                        </div>
+                        <strong>✓</strong>
+                    </div>
+
+                    <div class="feed-card next">
+                        <span>🌙</span>
+                        <div>
+                            <b>Dinner</b>
+                            <small>7:00 PM • Upcoming</small>
+                        </div>
+                        <strong>🔔</strong>
+                    </div>
+
+                    <div class="feed-card">
+                        <span>💧</span>
+                        <div>
+                            <b>Water Reminder</b>
+                            <small>8:00 PM</small>
+                        </div>
+                        <strong>💧</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ACTIVITY ================= -->
+
+        <section id="activity" class="page">
+
+            <div class="page-title">
+
+                <h2>🐕 Activity Tracker</h2>
+
+                <p>
+                    Track walks, playtime and daily exercise.
+                </p>
+
+            </div>
+
+
+            <div class="activity-dashboard">
+
+                <div class="activity-score">
+
+                    <div class="big-circle">
+                        <strong>75%</strong>
+                        <span>Daily Goal</span>
+                    </div>
+
+                    <h2>Great job, Bruno! 🐾</h2>
+
+                    <p>
+                        Only 15 more minutes to reach today's goal.
+                    </p>
+
+                </div>
+
+
+                <div class="activity-stats">
+
+                    <div class="activity-stat">
+                        <span>🚶</span>
+                        <b>25 min</b>
+                        <small>Walking</small>
+                    </div>
+
+                    <div class="activity-stat">
+                        <span>🎾</span>
+                        <b>20 min</b>
+                        <small>Playing</small>
+                    </div>
+
+                    <div class="activity-stat">
+                        <span>🏃</span>
+                        <b>10 min</b>
+                        <small>Running</small>
+                    </div>
+
+                    <div class="activity-stat">
+                        <span>😴</span>
+                        <b>8 hrs</b>
+                        <small>Rest</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="glass-card activity-history">
+
+                <h3>📊 Today's Activity</h3>
+
+                <div class="activity-row">
+                    <span>Morning Walk</span>
+                    <div class="progress">
+                        <i style="width:80%"></i>
+                    </div>
+                    <b>25 min</b>
+                </div>
+
+                <div class="activity-row">
+                    <span>Play Time</span>
+                    <div class="progress">
+                        <i style="width:55%"></i>
+                    </div>
+                    <b>20 min</b>
+                </div>
+
+                <div class="activity-row">
+                    <span>Evening Walk</span>
+                    <div class="progress">
+                        <i style="width:30%"></i>
+                    </div>
+                    <b>10 min</b>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HEALTH ================= -->
+
+        <section id="health" class="page">
+
+            <div class="page-title row-title">
+
+                <div>
+                    <h2>💉 Health & Reminders</h2>
+                    <p>Never miss an important health event.</p>
+                </div>
+
+                <button class="primary-btn"
+                        onclick="showToast('Reminder added 🔔')">
+                    + Add Reminder
+                </button>
+
+            </div>
+
+
+            <div class="health-list">
+
+                <div class="health-reminder">
+                    <div>💉</div>
+                    <section>
+                        <span>AUG 20</span>
+                        <h3>Rabies Vaccination</h3>
+                        <p>Bruno • Golden Retriever</p>
+                    </section>
+                    <b>3 days</b>
+                </div>
+
+                <div class="health-reminder">
+                    <div>💊</div>
+                    <section>
+                        <span>AUG 25</span>
+                        <h3>Deworming</h3>
+                        <p>Luna • Persian Cat</p>
+                    </section>
+                    <b>8 days</b>
+                </div>
+
+                <div class="health-reminder">
+                    <div>🩺</div>
+                    <section>
+                        <span>SEP 05</span>
+                        <h3>General Checkup</h3>
+                        <p>Bruno • Veterinary Clinic</p>
+                    </section>
+                    <b>Scheduled</b>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RECORDS ================= -->
+
+        <section id="records" class="page">
+
+            <div class="page-title row-title">
+
+                <div>
+                    <h2>📋 Pet Health Records</h2>
+                    <p>All medical information in one place.</p>
+                </div>
+
+                <button class="primary-btn"
+                        onclick="openModal('recordModal')">
+                    + Add Record
+                </button>
+
+            </div>
+
+
+            <div class="record">
+
+                <div class="record-icon">💉</div>
+
+                <div>
+                    <h3>Rabies Vaccination</h3>
+                    <p>Bruno • Dr. Priya • Aug 10, 2026</p>
+                </div>
+
+                <button>View</button>
+
+            </div>
+
+            <div class="record">
+
+                <div class="record-icon">💊</div>
+
+                <div>
+                    <h3>Deworming Treatment</h3>
+                    <p>Luna • Dr. Arun • Jul 22, 2026</p>
+                </div>
+
+                <button>View</button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= VETS ================= -->
+
+        <section id="vets" class="page">
+
+            <div class="page-title">
+
+                <h2>🩺 Vet Availability & Booking</h2>
+
+                <p>
+                    Check availability and book appointments.
+                </p>
+
+            </div>
+
+
+            <div class="vet-grid">
+
+                <div class="vet-card">
+
+                    <div class="doctor">👩‍⚕️</div>
+
+                    <h2>Dr. Priya</h2>
+
+                    <p>Veterinary Specialist</p>
+
+                    <span class="available-now">
+                        ● Available Now
+                    </span>
+
+                    <button class="primary-btn"
+                            onclick="bookVet('Dr. Priya')">
+                        📅 Book Appointment
+                    </button>
+
+                </div>
+
+
+                <div class="vet-card">
+
+                    <div class="doctor">👨‍⚕️</div>
+
+                    <h2>Dr. Arun</h2>
+
+                    <p>Veterinary Specialist</p>
+
+                    <span class="available-now">
+                        ● Available Now
+                    </span>
+
+                    <button class="primary-btn"
+                            onclick="bookVet('Dr. Arun')">
+                        📅 Book Appointment
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= NEARBY ================= -->
+
+        <section id="nearby" class="page">
+
+            <div class="page-title">
+
+                <h2>📍 Nearby Veterinary Clinics</h2>
+
+                <p>
+                    Find veterinary care near your location.
+                </p>
+
+            </div>
+
+
+            <div class="map-card">
+
+                <div class="fake-map">
+
+                    <div class="map-pin pin1">📍</div>
+                    <div class="map-pin pin2">📍</div>
+                    <div class="map-pin pin3">📍</div>
+
+                    <div class="map-center">
+                        📍
+                        <span>You</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="clinic">
+
+                <div class="clinic-icon">🏥</div>
+
+                <div>
+                    <h3>Happy Paws Veterinary Clinic</h3>
+                    <p>📍 2.5 km away • Open Now</p>
+                </div>
+
+                <button class="primary-btn"
+                        onclick="showToast('Directions opened 📍')">
+                    Directions
+                </button>
+
+            </div>
+
+
+            <div class="clinic">
+
+                <div class="clinic-icon">🏥</div>
+
+                <div>
+                    <h3>Care & Cure Pet Hospital</h3>
+                    <p>📍 4.1 km away • Open Now</p>
+                </div>
+
+                <button class="primary-btn"
+                        onclick="showToast('Directions opened 📍')">
+                    Directions
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SHOP ================= -->
+
+        <section id="shop" class="page">
+
+            <div class="page-title">
+
+                <h2>🛒 Pet Shopping</h2>
+
+                <p>Everything your pet needs.</p>
+
+            </div>
+
+
+            <div class="shop-grid">
+
+                <div class="product">
+                    <div>🦴</div>
+                    <h3>Healthy Dog Treats</h3>
+                    <p>Nutritious snacks</p>
+                    <strong>₹299</strong>
+                    <button onclick="cart('Healthy Dog Treats')">
+                        Add to Cart
+                    </button>
+                </div>
+
+                <div class="product">
+                    <div>🧸</div>
+                    <h3>Interactive Toy</h3>
+                    <p>Fun & engaging</p>
+                    <strong>₹399</strong>
+                    <button onclick="cart('Interactive Toy')">
+                        Add to Cart
+                    </button>
+                </div>
+
+                <div class="product">
+                    <div>🥣</div>
+                    <h3>Food Bowl</h3>
+                    <p>Stainless steel</p>
+                    <strong>₹249</strong>
+                    <button onclick="cart('Food Bowl')">
+                        Add to Cart
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= COMMUNITY ================= -->
+
+        <section id="community" class="page">
+
+            <div class="page-title">
+
+                <h2>💬 Pet-Owner Community</h2>
+
+                <p>
+                    Connect with other pet lovers.
+                </p>
+
+            </div>
+
+
+            <div class="community">
+
+                <div class="post">
+
+                    <div class="user">👩</div>
+
+                    <div>
+                        <b>Priya</b>
+
+                        <p>
+                            Bruno completed his vaccination today! 🐶❤️
+                        </p>
+
+                        <small>❤️ 18 Likes • 💬 5 Comments</small>
+                    </div>
+
+                </div>
+
+
+                <div class="post">
+
+                    <div class="user">👨</div>
+
+                    <div>
+                        <b>Arun</b>
+
+                        <p>
+                            What is the best activity for a young puppy? 🐕
+                        </p>
+
+                        <small>❤️ 10 Likes • 💬 8 Comments</small>
+                    </div>
+
+                </div>
+
+
+                <button class="primary-btn"
+                        onclick="showToast('Create post feature opened 💬')">
+                    + Create Post
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= NOTIFICATIONS ================= -->
+
+        <section id="notifications" class="page">
+
+            <div class="page-title">
+
+                <h2>🔔 Smart Notifications</h2>
+
+                <p>Your important pet-care alerts.</p>
+
+            </div>
+
+
+            <div class="notification">
+                💉 <b>Vaccination Reminder</b>
+                <span>Bruno's vaccination is due in 3 days.</span>
+            </div>
+
+            <div class="notification">
+                🍗 <b>Feeding Reminder</b>
+                <span>Bruno's dinner is scheduled for 7:00 PM.</span>
+            </div>
+
+            <div class="notification">
+                🩺 <b>Vet Appointment</b>
+                <span>Your appointment is scheduled for September 5.</span>
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<!-- ================= ADD PET MODAL ================= -->
+
+<div class="modal" id="petModal">
+
+    <div class="modal-box">
+
+        <button class="close" onclick="closeModal('petModal')">×</button>
+
+        <h2 id="petModalTitle">🐶 Add New Pet</h2>
+        <input type="hidden" id="petModalId">
+
+        <input id="newPetName" placeholder="Pet Name">
+
+        <select id="newPetType">
+            <option>Dog</option>
+            <option>Cat</option>
+            <option>Rabbit</option>
+            <option>Bird</option>
+        </select>
+
+        <input id="newPetBreed" placeholder="Breed (optional)">
+        <input id="newPetGender" placeholder="Gender (optional)">
+        <input id="newPetAge" placeholder="Age">
+        <input id="newPetHealth" placeholder="Health status (optional)">
+
+        <button class="primary-btn" onclick="addPet()">
+            Save Pet 🐾
+        </button>
+
+    </div>
+
+</div>
+
+<div class="modal" id="recordModal">
+    <div class="modal-box">
+        <button class="close" onclick="closeModal('recordModal')">×</button>
+        <h2>📋 Add Health Record</h2>
+        <input id="newRecordTitle" placeholder="Record title">
+        <input id="newRecordPet" placeholder="Pet name">
+        <input id="newRecordDoctor" placeholder="Doctor name">
+        <input id="newRecordDate" placeholder="Date">
+        <textarea id="newRecordNotes" rows="3" placeholder="Notes (optional)"></textarea>
+        <button class="primary-btn" onclick="addRecord()">Save Record</button>
+    </div>
+</div>
+
+
+<!-- ================= AUTH MODAL ================= -->
+
+<div class="modal show" id="authModal">
+
+    <div class="modal-box auth-box">
+
+        <button class="close" onclick="closeAuthModal()">×</button>
+
+        <div class="auth-header">
+            <div class="auth-icon">🐾</div>
+            <h2 id="authTitle">Welcome back</h2>
+        </div>
+
+        <div class="auth-tabs">
+            <button class="auth-tab active" type="button" data-mode="login" onclick="toggleAuthMode('login')">Sign In</button>
+            <button class="auth-tab" type="button" data-mode="signup" onclick="toggleAuthMode('signup')">Create Account</button>
+        </div>
+
+        <form id="loginForm" class="auth-form active">
+            <input id="loginEmail" type="email" placeholder="Email address" required>
+            <input id="loginPassword" type="password" placeholder="Password" required>
+            <button class="primary-btn" type="submit">Sign In</button>
+        </form>
+
+        <form id="signupForm" class="auth-form">
+            <input id="signupName" type="text" placeholder="Your name" required>
+            <input id="signupEmail" type="email" placeholder="Email address" required>
+            <input id="signupPassword" type="password" placeholder="Create password" required>
+            <button class="primary-btn" type="submit">Create Account</button>
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= EMERGENCY MODAL ================= -->
+
+<div class="modal" id="emergencyModal">
+
+    <div class="modal-box emergency-box">
+
+        <button class="close"
+                onclick="closeModal('emergencyModal')">
+            ×
+        </button>
+
+        <div class="emergency-icon">🚨</div>
+
+        <h2>Emergency Pet Help</h2>
+
+        <p>
+            If your pet is seriously injured or having
+            difficulty breathing, contact a veterinarian
+            immediately.
+        </p>
+
+        <button class="emergency-call"
+                onclick="showToast('Contacting emergency vet 📞')">
+            📞 Contact Vet
+        </button>
+
+        <button class="secondary-btn"
+                onclick="openPage('nearby')">
+            📍 Find Emergency Clinic
+        </button>
+
+        <div class="warning">
+            ⚠️ AI provides general guidance only and
+            does not replace professional veterinary care.
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TOAST ================= -->
+
+<div id="toast"></div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
